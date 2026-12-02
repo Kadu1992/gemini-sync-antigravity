@@ -1,0 +1,25 @@
+﻿name: Notificar Hub de Atualizacao
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  notificar-hub:
+    name: Avisar Kadu Skills Hub
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Enviar sinal de sincronizacao para o Hub
+        run: |
+          if [ -z "${{ secrets.HUB_SYNC_TOKEN }}" ]; then
+            echo "Aviso: O segredo HUB_SYNC_TOKEN ainda nao foi cadastrado."
+            exit 0
+          fi
+          echo "Enviando aviso de atualizacao para Kadu1992/kadu-skills-hub..."
+          curl -s -X POST \
+            -H "Accept: application/vnd.github.v3+json" \
+            -H "Authorization: token ${{ secrets.HUB_SYNC_TOKEN }}" \
+            https://api.github.com/repos/Kadu1992/kadu-skills-hub/dispatches \
+            -d '{"event_type": "sync-skills"}'
