@@ -1,4 +1,4 @@
-﻿# Prompt Universal para IA: Configurar `gemini-sync-antigravity`
+# Prompt Universal para IA: Configurar `gemini-sync-antigravity`
 
 Copie e cole o bloco abaixo no chat de **qualquer IA** (no seu editor/IDE local ou agente com acesso ao terminal) para que ela configure o projeto, gere o `.env` e o token, suba o servidor MCP e o túnel Tailscale, e pergunte se você quer instalar a skill em escopo **local** ou **global**.
 
@@ -13,7 +13,7 @@ Quero que você configure e ative o projeto `gemini-sync-antigravity` na minha m
 2. **Configuração do `.env` e Token:**
    - Se o arquivo `.env` não existir, crie-o a partir de `.env.example`.
    - Se `MCP_API_TOKEN` estiver vazio ou padrão, gere um token seguro automaticamente e salve no `.env`.
-   - Garanta `MCP_CLIENT_ID=gemini-mcp-client` e configure `MCP_PROJECT_PATH` para a pasta do projeto alvo (se aplicável).
+   - Garanta `MCP_CLIENT_ID=gemini-mcp-client` e configure `MCP_PROJECT_DIR` para a pasta do projeto alvo (se aplicável).
 
 3. **Subir Servidor MCP e Túnel Tailscale (Idempotente):**
    - Verifique se já existe um servidor rodando na porta `8000` e se o `tailscale funnel` já está ativo para a porta `8000`.
