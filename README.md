@@ -4,43 +4,49 @@
   <img src="capa.jpg" alt="Arquitetura Gemini Web Local MCP">
 </p>
 
-Conecte o Gemini Web (`gemini.google.com`) diretamente a qualquer pasta local do seu computador para escrever código, buscar arquivos e executar comandos de terminal na sua máquina, com total segurança via OAuth 2.0 e Tailscale.
+Conecte o Gemini Web diretamente a qualquer pasta local do seu computador para escrever código, buscar arquivos e executar comandos de terminal na sua máquina, com total segurança via OAuth 2.0 e Tailscale.
 
-## �‍♂️ Requisitos
+## 🧠 Como funciona a arquitetura
+
+Como o **Gemini Web** roda na nuvem, ele não consegue abrir pastas locais nem rodar comandos no seu computador nativamente. A conexão acontece em 3 camadas:
+
+1. **Servidor MCP (`server.py`):** Sobe localmente e trava todas as operações na pasta do projeto. Expõe ferramentas de leitura, escrita e terminal para a IA.
+2. **Tailscale Funnel:** Expõe a porta do seu PC em uma URL HTTPS fixa, permitindo que a nuvem alcance o seu MCP sem precisar de IP fixo.
+3. **OAuth 2.0 Padrão:** O próprio servidor implementa a segurança exigida pelo Gemini, barrando qualquer acesso não autorizado através de um Token definido por você.
+
+---
+
+## 🛠️ Requisitos
 1. Python 3.10+
-2. Conta gratuita no [Tailscale](https://tailscale.com/) para gerar o túnel seguro.
+2. Conta gratuita no Tailscale
 
 ## 🚀 Como Instalar e Rodar
 
-### Passo 1: Instalação
-Clone o repositório e acesse a pasta:
-```bash
-git clone https://github.com/Kadu1992/gemini-sync-antigravity.git
-cd gemini-sync-antigravity
-```J
+### 1. Instalação
+Clone este repositório no seu PC.
 
-### Passo 2: O Túnel Tailscale
-Abra um terminal separado e ligue o Funnel do Tailscale para expor a porta local de forma segura:
-```bash
-tailscale funnel 8000
-```
-Isso vai gerar uma URL parecida com `https://seu-pc.tailXXXXX.ts.net`. Copie essa URL.
+### 2. O Túnel Tailscale
+Abra um terminal e ligue o Funnel para expor a porta local:
+`tailscale funnel 8000`
+Copie a URL HTTPS gerada.
 
-### Passo 3: Configuração
-Crie o `.env` copiando o `.env.example` e preencha com seus dados.
-
-### Passo 4: Ligar o Servidor (O Motor)
-Você pode usar o script de atalho para instalar dependências e rodar de uma vez:
-```powershell
-.\start.ps1
+### 3. Configuração
+Copie o arquivo `.env.example` para `.env` e preencha com a URL gerada e crie uma senha forte:
+```env
+MCP_BASE_URL=coloque_sua_url_aqui
+MCP_API_TOKEN=sua_senha_super_secreta
+MCP_CLIENT_ID=gemini-mcp-client
 ```
 
-### Passo 5: Conectando no Gemini Web e Instalando a Skill (O Cérebro)
-1. Abra [gemini.google.com](https://gemini.google.comi).
-2. Vá no gerenciador de Extensões / Conectores personalizados.
-3. Insira os dados do seu arquivo `.env`:
-   - **URL do Servidor:** `<Sua URL Tailscale>/mcp`
-   - **ID do Cliente:** `gemini-mcp-client`
-   - **Chave Secreta:** `<Seu MAP_API_TOKEN>`
+### 4. Ligar o Servidor (O Motor)
+No Windows, você pode rodar o script rápido que instala as dependências e liga o servidor de uma vez:
+`.\start.ps1`
+Ou, manualmente: `pip install -r requirements.txt` e depois `python server.py`.
 
-**Finalizando:** Copie o texto do arquivo `setup_prompt.md` e cole no chat do Gemini. Ele criará a skill permanente.
+### 5. Configurar no Gemini Web (O Cérebro)
+1. Acesse o Gemini.
+2. Vá em Configurações > Extensões > Adicionar Conector personalizado.
+3. Preencha com os dados do seu `.env` (Lembre-se que a URL do servidor deve terminar com `/mcp`).
+
+**Criando a Inteligência da IA:**
+Para que o Gemini saiba operar seu projeto com cuidado, copie todo o texto do arquivo `setup_prompt.md` e envie no chat. Ele criará a skill permanente `projetos-locais-mcp` na sua conta.
